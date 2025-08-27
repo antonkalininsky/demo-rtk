@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+:root {
+  background-color: slategray;
+}
+
+textarea {
+  resize: none;
+}
