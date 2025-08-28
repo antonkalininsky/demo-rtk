@@ -1,4 +1,5 @@
 import { InputForm, InputFormVariants } from "@/features/InputForm";
+import { RouterNames } from "@/shared/router";
 import { Button, PostItem } from "@/shared/ui";
 import { useState } from "react";
 import { useNavigate } from "react-router";
@@ -31,14 +32,20 @@ export const HomePage = () => {
       <div className="flex flex-col gap-y-4">
         <PostItem {...info}>
           <div className="w-full flex justify-end">
-            <Button onClick={() => navigate("/thread")} className="w-fit">
+            <Button
+              onClick={() => navigate(RouterNames.DISCUSSION)}
+              className="w-fit"
+            >
               In discussion
             </Button>
           </div>
         </PostItem>
         <PostItem {...info}>
           <div className="w-full flex justify-end">
-            <Button onClick={() => navigate("/thread")} className="w-fit">
+            <Button
+              onClick={() => navigate(RouterNames.DISCUSSION)}
+              className="w-fit"
+            >
               In discussion
             </Button>
           </div>

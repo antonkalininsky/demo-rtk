@@ -1,15 +1,16 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 import { HomePage } from "pages/home";
-import { ThreadPage } from "pages/thread";
+import { DiscussionPage } from "pages/discussion";
+import { RouterNames } from "@/shared/router";
 
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: RouterNames.HOME,
     element: <HomePage />,
   },
   {
-    path: "/thread",
-    element: <ThreadPage />,
+    path: RouterNames.DISCUSSION,
+    element: <DiscussionPage />,
   },
 ]);
 
