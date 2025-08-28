@@ -1,16 +1,15 @@
+import type { RootState } from "@/app/store";
+import { createDiscussion } from "@/entities/discussions";
 import { InputForm, InputFormVariants } from "@/features/InputForm";
 import { RouterNames } from "@/shared/router";
 import { Button, PostItem } from "@/shared/ui";
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router";
 
-const info = {
-  id: "3353",
-  date: "17:15 27/08/2025",
-  text: "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aperiam nam ex accusamus, perferendis architecto animi omnis itaque corrupti non inventore mollitia molestiae atque quis facilis explicabo asperiores unde ad minima?",
-};
-
 export const HomePage = () => {
+  const list = useSelector((state: RootState) => state.discussions.list);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const [openCreate, setOpenCreate] = useState(false);
   return (
@@ -25,31 +24,30 @@ export const HomePage = () => {
       </div>
       {openCreate && (
         <InputForm
-          onSubmit={(value) => console.log(value)}
+          onSubmit={(value) => {
+            dispatch(createDiscussion(value));
+            setOpenCreate(false);
+          }}
           variant={InputFormVariants.CREATE}
         />
       )}
       <div className="flex flex-col gap-y-4">
-        <PostItem {...info}>
-          <div className="w-full flex justify-end">
-            <Button
-              onClick={() => navigate(RouterNames.DISCUSSION)}
-              className="w-fit"
-            >
-              In discussion
-            </Button>
-          </div>
-        </PostItem>
-        <PostItem {...info}>
-          <div className="w-full flex justify-end">
-            <Button
-              onClick={() => navigate(RouterNames.DISCUSSION)}
-              className="w-fit"
-            >
-              In discussion
-            </Button>
-          </div>
-        </PostItem>
+        {list.length === 0
+          ? "there are no discussions yet, create the first one"
+          : list.map((item) => (
+              <PostItem key={item.id} {...item}>
+                <div className="w-full flex justify-end">
+                  <Button
+                    onClick={() =>
+                      navigate(RouterNames.DISCUSSION.replace(":id", item.id))
+                    }
+                    className="w-fit"
+                  >
+                    In discussion
+                  </Button>
+                </div>
+              </PostItem>
+            ))}
       </div>
     </div>
   );

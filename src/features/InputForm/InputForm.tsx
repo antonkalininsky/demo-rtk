@@ -29,7 +29,13 @@ export const InputForm = ({ onSubmit, variant }: TProps) => {
         placeholder="start typing here"
       />
       <div className="w-full flex justify-end">
-        <Button className="w-fit" onClick={() => onSubmit(text)}>
+        <Button
+          className="w-fit"
+          onClick={() => {
+            onSubmit(text);
+            setText("");
+          }}
+        >
           {inputText[variant].button}
         </Button>
       </div>
